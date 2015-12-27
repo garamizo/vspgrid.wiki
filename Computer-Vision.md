@@ -1,13 +1,17 @@
-##Optics
+## Optics
 
-##Image Acquisition
+## Image Acquisition
 
-###Camera Models
+### Camera Models
 
-###Image Representation
+### Image Representation
 
-##Camera Calibration
+## Camera Calibration
 
-###Intrinsic Parameters
+### Intrinsic Parameters
 
-###Extrinsic Parameters
+### Extrinsic Parameters
+
+## Tracking Algorithms
+
+### Augmented Reality Alvar
