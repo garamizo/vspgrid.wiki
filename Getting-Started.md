@@ -1,0 +1,1 @@
+TODO List initial installation like ROS, packages, tools etc
