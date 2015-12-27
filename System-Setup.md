@@ -1,5 +1,7 @@
 TODO List initial installation like ROS, packages, tools etc
 
+# Installation
+
 ```bash
 # installation
 
@@ -22,3 +24,21 @@ rosrun camera_calibration cameracalibrator.py --size 11x7 --square 0.02 image:=/
 mv ost.txt ost.ini
 rosrun camera_calibration_parsers convert ost.ini cal.yml
 ```
+
+# Configuration
+
+## Vision Configuration
+
+### Intrisic Calibration
+
+### Extrinsic Calibration
+
+## Manipulator Configuration
+
+### Kinematics Description
+
+### Hardware Interface
+
+## Environment Configuration
+
+### Female Connector's Tag Description
