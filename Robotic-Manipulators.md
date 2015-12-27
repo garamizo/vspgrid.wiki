@@ -93,3 +93,9 @@ Another interesting derivation of the Forward Kinematics Equations is the Jacobi
             \dfrac{\partial f_m}{\partial q_1} \cdots \dfrac{\partial f_m}{\partial q_n} \end{bmatrix}
         \end{equation}
 ```
+
+## Kinematics Description Implemented
+
+### Trossen WidowX
+
+### Lynxmotion AL5D Modified
