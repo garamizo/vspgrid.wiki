@@ -1,7 +1,9 @@
 ## Introduction
 **vspgrid** stands for **V**isual **S**ervoing for **P**ower **Grid**.
 
-## Method
+### Environment Description
+
+### Method
 
 TODO Describe tracking algorithm, manipulator, control law
 
