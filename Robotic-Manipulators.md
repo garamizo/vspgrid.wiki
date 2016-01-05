@@ -1,3 +1,5 @@
+This section describes two methods used to manipulate the robot: Jacobian based and 
+
 ##Overview
 
 **Serial robotic manipulators** are systems designed to move a tool of interest (or end-effector) arbitrarily in space. And this system is a chain of segments connected through actuated joints, being generally revolute joints. The present section will define the kinematic description of a serial manipulator and explain a method to solve the inverse kinematics problem.
