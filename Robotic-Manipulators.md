@@ -73,7 +73,22 @@ The matrix $^0\mbi{T}_n$ represents the pose of the end-effector in respect to t
         \theta & = asin(-^0\mbi{T}_n(3,1)) \\
         \phi & = atan2(^0\mbi{T}_n(3,2), ^0\mbi{T}_n(3,3))
         \end{align}
-      
+
+### Jacobian Matrix
+The Jacobian Matrix is the 6xN matrix that relates the joint angle rates to the end-effector Twist in the base frame.
+
+TODO Check how to calculate this 
+
+Iteratively calculate the angular velocities (iterate through joints, not repetitions):
+
+![alt Angular velocity](https://upload.wikimedia.org/math/a/6/6/a66d675c058d7b0a522836dedd6aa7c8.png)
+
+Next calculate the linear velocity using the angular velocity to account for the moving frame vector derivation correction:
+
+![alt Linear velocity](http://www2.inf.fh-brs.de/~jthoma2s/FE2Report/img67.png)
+
+
+
 ##Inverse Kinematics
   
 Once the Forward Kinematics Equations are defined, the Inverse Kinematics Problem is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's \textbf{Optimization} package or MATLAB's \textbf{fsolve} function can be used in this stage.
