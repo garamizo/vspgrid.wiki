@@ -121,66 +121,13 @@ Once all the intermediate transformation matrices are calculated and multiplied 
 
 ## Jacobian Matrix
 
-The Jacobian is a mathematical operation beautifully described at [Wolfram's Jacobian](http://mathworld.wolfram.com/Jacobian.html). 
+The Jacobian is a mathematical operation beautifully described at [Wolfram's Jacobian](http://mathworld.wolfram.com/Jacobian.html). In the robotic sense, the Jacobian matrix is extracted from the Forward Kinematics and might have mainly tree variations. In all cases the Jacobian is the derivative of a space coordinate in respect to the joint angles.
 
-For the kinematic description of the robot, this paper defines a vector defined in a coordinate frame $F_i$ as $^i\mbi{r}$, the orientation and translation of frame $F_i$ in respect to frame $F_j$ as $^j\mbi{R}_i$ and $^j\mbi{t}_i$, respectively. And the composition of both the translation and rotation as the 4D transformation matrix $^j\mbi{T}_i$ such that
-        
-        \begin{equation}
-        ^j\mbi{r} =\ ^j\mbi{R}_i\ ^i\mbi{r} +\ ^j\mbi{t}_i
-        \label{eq:rottrans}
-        \end{equation}
-        
-Equation \ref{eq:rottrans} can be represented as a single matrix multiplication if the vector is augmented by a unitary element. 
-        
-        \begin{equation}
-            \left( 
-            \begin{array}{c}
-                ^j\mbi{r} \\
-                1
-            \end{array} 
-            \right)
-            = \left(
-            \begin{array}{c|c}
-                ^j\mbi{R}_i & ^j\mbi{t}_i \\ \hline
-                0\ 0\ 0 & 1
-            \end{array}
-            \right)
-            \left(
-            \begin{array}{c}
-                ^i\mbi{r} \\
-                1
-            \end{array}
-            \right)
-        \end{equation}
-        
-        \begin{equation}
-            ^j\overbar{\mbi{r}} =\ ^j\mbi{T}_i\ ^i\overbar{\mbi{r}}
-        \end{equation}
+The method used in the algorithm is the analytical Jacobian. The space coordinates are extracted from the end-effector transformation matrix as demonstrated in previous section. A common coordinate selection is the subset of Cartesian positions and Euler Angles, for its intuitiveness. Also, it is desired to have a square Jacobian matrix because the IK solution involves the matrix inversion.
 
-For the kinematic representation of a $n$ DOF robot, it's convenient to define a coordinate frame $F_i$ to the axis of rotation of each of the $i^{th}$ joint, from the base to the end-effector. Therefore, a vector in the end-effector frame $F_n$ is represented on the base frame $F_0$ as
+For instance, the WidowX IK solution has showed to be stable with a selection of X, Y, Z Cartesian position and yaw (around Z), pitch (around Y) Z-Y-X coordinates. That selection of parameters is specially useful because it disregard the roll angle, the end-effector frame rotation around the forward axis, which is irrelevant to radial connector.
 
-        \begin{align}
-        ^j\overbar{\mbi{r}} & = (^0\mbi{T}_1\ ^1\mbi{T}_2\ ...\ ^{n-1}\mbi{T}_n)\ ^n\overbar{\mbi{r}} \\
-        & =\ ^0\mbi{T}_n\ ^n\overbar{\mbi{r}}
-        \end{align}
-        
-The matrix $^0\mbi{T}_n$ represents the pose of the end-effector in respect to the base frame as a function of the joint angles. If an Euler angle rotation of Z-Y-X $(\psi, \theta, \phi)$ is considered, the Cartesian position and orientation are extracted from the transformation matrix as
-        
-        \begin{align}
-        x & =\ ^0\mbi{T}_n(1,4) \\
-        y & =\ ^0\mbi{T}_n(2,4) \\
-        z & =\ ^0\mbi{T}_n(3,4) \\
-        \psi & = atan2(^0\mbi{T}_n(2,1), ^0\mbi{T}_n(1,1)) \\
-        \theta & = asin(-^0\mbi{T}_n(3,1)) \\
-        \phi & = atan2(^0\mbi{T}_n(3,2), ^0\mbi{T}_n(3,3))
-        \end{align}
-
-### Jacobian Matrix
-The Jacobian Matrix is the 6xN matrix that relates the joint angle rates to the end-effector Twist in the base frame.
-
-TODO Check how to calculate this 
-
-Iteratively calculate the angular velocities (iterate through joints, not repetitions):
+On the other hand. the standard robotic Jacobian is a 6xN matrix relating the end-effector Twist (linear and angular velocities) to the joint angle rates. It can be represented in the inertial frame or the end-effector frame. In this form the exact Jacobian can be calculated by an iterative fashion as shown by the equations bellow. But beware, the reference equations suppose a Denavit Hartenberg notion for the robot description.
 
 ![alt Angular velocity](https://upload.wikimedia.org/math/a/6/6/a66d675c058d7b0a522836dedd6aa7c8.png)
 
@@ -188,7 +135,7 @@ Next calculate the linear velocity using the angular velocity to account for the
 
 ![alt Linear velocity](http://www2.inf.fh-brs.de/~jthoma2s/FE2Report/img67.png)
 
-
+TODO Check if Twist Jacobian can decrease the angles correlation.
 
 ## Inverse Kinematics
   
