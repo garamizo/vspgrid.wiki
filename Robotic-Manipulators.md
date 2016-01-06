@@ -23,6 +23,7 @@ Twist | - | Rate of change of the pose, containing linear and angular velocity i
 Jacobian | J | Matrix containing the partial derivative of the jth Pose variable in respect to the ith joint angle
 Forward Kinematics | FW | Calculation of the end-effector pose given the joint angles
 Inverse Kinematics | IK | Calculation of the joint angles given a goal end-effector pose
+Space Coordinates | - | End-effector pose representation independent of the robot kinematics
 
 ## Serial Robot Description
 
@@ -117,11 +118,13 @@ R2 = @(q) [cos(q) 0 sin(q); 0 1 0; -sin(q) 0 cos(q)];
 T23 = [R2(q3) [0 0 146e-3].'; 0 0 0 1]
 ```
 
-Once all the intermediate transformation matrices are calculated and multiplied together, the extracted translation and rotation parameters relates the end-effector frame to the base frame - the FK problem is solved.
+Once all the intermediate transformation matrices are calculated and multiplied together, the extracted translation and rotation parameters relates the end-effector frame to the base frame - the FK problem is solved. 
+
+But the pose matrix is a 4x4 matrix with dependent or constant elements. In order to simplify the IK problem ahead the selection of a minimal set of parameters is required. Those parameters are usually Cartesian position coordinates and Euler angles extracted from the pose matrix and are called **space coordinates**. The number of independent coordinates is equal or less than the robot DOF.
 
 ## Jacobian Matrix
 
-The Jacobian is a mathematical operation beautifully described at [Wolfram's Jacobian](http://mathworld.wolfram.com/Jacobian.html). In the robotic sense, the Jacobian matrix is extracted from the Forward Kinematics and might have mainly tree variations. In all cases the Jacobian is the derivative of a space coordinate in respect to the joint angles.
+The Jacobian is a mathematical operation beautifully described at [Wolfram's Jacobian](http://mathworld.wolfram.com/Jacobian.html). In the robotic sense, the Jacobian matrix is extracted from the Forward Kinematics and might have mainly tree variations: Jacobian in the inertial coordinate frame, Jacobian in the End-effector coordinate frame and the analytical Jacobian.  In all cases the Jacobian is the derivative of a spatial coordinate in respect to the joint angles.
 
 The method used in the algorithm is the analytical Jacobian. The space coordinates are extracted from the end-effector transformation matrix as demonstrated in previous section. A common coordinate selection is the subset of Cartesian positions and Euler Angles, for its intuitiveness. Also, it is desired to have a square Jacobian matrix because the IK solution involves the matrix inversion.
 
@@ -138,24 +141,15 @@ Next calculate the linear velocity using the angular velocity to account for the
 TODO Check if Twist Jacobian can decrease the angles correlation.
 
 ## Inverse Kinematics
-  
-Once the Forward Kinematics Equations are defined, the Inverse Kinematics Problem is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's \textbf{Optimization} package or MATLAB's \textbf{fsolve} function can be used in this stage.
+
+Most of the situation, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a more formal statement, *Inverse Kinematics solves the problem of selecting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
+
+The IK problem can be formulated as finding the joint is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's **Optimization** package or MATLAB's **fsolve** function can be used in this stage.
         
 If the robot has a mobility less than 6, only a subset of the equations can be solved. The selection of equations depends on the particularities of the robot construction.
         
 Another interesting derivation of the Forward Kinematics Equations is the Jacobian matrix, that relates the rate of change of the end-effector coordinates and the joint angles. If $f_i$ is the $i_{th}$ end-effector coordinate and $q_j$ is the $j{th}$ joint angle, the Jacobian is calculated as
       
-```
-        \begin{equation}
-            \mathbf J = \frac{d\mathbf f}{d\mathbf q} =
-            \begin{bmatrix}
-            \dfrac{\partial \mathbf{f}}{\partial q_1} \cdots \dfrac{\partial \mathbf{f}}{\partial q_n} \end{bmatrix}
-            = \begin{bmatrix}
-            \dfrac{\partial f_1}{\partial q_1} \cdots \dfrac{\partial f_1}{\partial q_n}\\
-            \vdots \ddots \vdots\\
-            \dfrac{\partial f_m}{\partial q_1} \cdots \dfrac{\partial f_m}{\partial q_n} \end{bmatrix}
-        \end{equation}
-```
 
 ## Kinematics Description Implemented
 
