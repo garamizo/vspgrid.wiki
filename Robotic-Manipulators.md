@@ -94,26 +94,34 @@ R1 = @(q) [1 0 0; 0 cos(q) -sin(q); 0 sin(q) cos(q)];
 R2 = @(q) [cos(q) 0 sin(q); 0 1 0; -sin(q) 0 cos(q)];
 R3 = @(q) [cos(q) -sin(q) 0; sin(q) cos(q) 0; 0 0 1];
 
-R3(r3) * R2(r2) * R1(r1)
+T = R3(r3) * R2(r2) * R1(r1)
 ``` 
-
-The resulting matrix is
-
 ![](img/tmat2euler.png)
 
+Which can be extracted using
+```
+a1 = atan2(T(3,2), T(3,3)) % == r1
+a2 = -asin(T(3,1))         % == r2
+a3 = atan2(T(2,1), T(1,1)) % == r3
+```
+Different Euler notations results in different rotation matrix and inverse function. The MATLAB script can be modified to find the this relationship easily.
 
-**Euler Angles** is a 3 parameter
+### Calculation of the End-Effector Pose
 
+Based on the previous section, the method to calculate the end-effector pose is clear. The link `i` frame is easily represented by the link `i-1` frame given the robot description. For instance, using the example shown in the previous XML snippet, the MATLAB code for the transformation matrix is
+```MATLAB
+syms q3 real
 
+R2 = @(q) [cos(q) 0 sin(q); 0 1 0; -sin(q) 0 cos(q)];
 
-The Inverse Kinematics (IK) Problem is the calculation of the joint angles to move the end-effector in a certain position and orientation. The basic process for this solution is
+T23 = [R2(q3) [0 0 146e-3].'; 0 0 0 1]
+```
 
-  * Define a coordinate frame $F_i$ in each robot segment;
-  * Calculate the rotation matrix and translation from frame $F_i$ to frame $F_{i+1}$ as a function of joint angle $q_i$;
-  * Represent the end-effector position and orientation in the base frame $F_0$;
-  * Solve the nonlinear system of equations for the joint angles, given the end-effector coordinates.
-        
-##Forward Kinematics
+Once all the intermediate transformation matrices are calculated and multiplied together, the extracted translation and rotation parameters relates the end-effector frame to the base frame - the FK problem is solved.
+
+## Jacobian Matrix
+
+The Jacobian is a mathematical operation beautifully described at [Wolfram's Jacobian](http://mathworld.wolfram.com/Jacobian.html). 
 
 For the kinematic description of the robot, this paper defines a vector defined in a coordinate frame $F_i$ as $^i\mbi{r}$, the orientation and translation of frame $F_i$ in respect to frame $F_j$ as $^j\mbi{R}_i$ and $^j\mbi{t}_i$, respectively. And the composition of both the translation and rotation as the 4D transformation matrix $^j\mbi{T}_i$ such that
         
