@@ -67,7 +67,40 @@ There are two challenges on 3D representation of bodies: rotation representation
 
 This document will not go into detailing fundamental topics, so the reader is encouraged to visit [Wolfram's Rotation Matrix](http://mathworld.wolfram.com/RotationMatrix.html) and [Wolfram's Euler Angle](http://mathworld.wolfram.com/EulerAngles.htm) great resources. But the main points and most common pitfalls is described next.
 
-When working with rotation in space, J
+When working with rotation matrix, one can get confused about performing an active (body is rotating) or passive (reference frame is rotating) operations. So a good method is to only visualize named frames and use a single notation for all applications. For instance, `Rxy` is the rotation matrix that converts a vector written in the `y` frame to the `x` frame after a matrix multiplication:
+
+`u_x = Rxy * u_y`
+
+Then if `Rxy` is decomposed into three column vectors `{r1 r2 r3}`, one can derive the following equation after a block-wise matrix operation. Since `u_y[n]` is a scalar, both `ri` and `u_x` vectors have to be represented in the same frame. Therefore, the rotation matrix that converts to the frame X is composed by basis vectors of frame y, written in the frame X.
+
+`u_x = r1*u_y[1] + r2*u_y[2] + r3*u_y[3]`
+
+As for the compact form of rotation and translation, Transformation Matrix is usually used. It composed by the rotation matrix and a translation, padded by zeros and ones in the following fashion, in MATLAB format:
+
+```MATLAB
+T = [Rxy P1; 0 0 0 1];
+U_x = T*[u_y; 1]; % augmented u_x, with a trailing 1
+u_x = U_x(1:3);
+```
+The previous multiplication applies a frame rotation to vector `P2` and adds a offset of `P1` represented in the X frame. The block multiplication is decomposed into
+`u_x = Rxy*P2 + P1*1`. Furthermore, since the Transformation matrix is just a reference change, consecutive operations is represented by two multiplied matrices like such: `T02 = T01*T12`
+
+Finally, Euler angles can be extracted from the Transformation matrix using the formulas of Direct Cosine Matrix to Euler Angles. The following MATLAB script calculates the rotation matrix of a (Z-Y-X) Euler Operation.
+
+```MATLAB
+syms r1 r2 r3 real
+
+R1 = @(q) [1 0 0; 0 cos(q) -sin(q); 0 sin(q) cos(q)];
+R2 = @(q) [cos(q) 0 sin(q); 0 1 0; -sin(q) 0 cos(q)];
+R3 = @(q) [cos(q) -sin(q) 0; sin(q) cos(q) 0; 0 0 1];
+
+R3(r3) * R2(r2) * R1(r1)
+``` 
+
+The resulting matrix is
+
+![](img/tmat2euler.png)
+
 
 **Euler Angles** is a 3 parameter
 
