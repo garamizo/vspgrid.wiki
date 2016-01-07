@@ -157,3 +157,5 @@ This is the direct approach to solve the IK problem, but it only solves the end 
 
 Another problem that might arise is that if a vision system is generating the goal positions, like in the case of the VSPG project, the initial target pose is usually inaccurate and it improves as the camera approaches the visual target. So another IK solution is using the **Resolved-Rate Motion Control**, which uses the inverted Jacobian to find the joint angle rates, rather than the final values. The reader is encouraged to read further in **Robotics,
 Vision and Control by Peter Corke**.
+
+TODO Implement the Resolved-Rate Motion Control
