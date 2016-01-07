@@ -47,7 +47,7 @@ The **joint** connects one link to another. It has the attributes *origin*, *par
 <joint name="q3" type="revolute">
   <parent link="link2"/>
   <child link="link3"/>
-  <origin xyz="0 0 146e-3" rpy="1 0 0"/>
+  <origin xyz="0 0 146e-3" rpy="0.3 0 0"/>
   <axis xyz="0 1 0"/>
   <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
 </joint>
@@ -109,13 +109,13 @@ Different Euler notations results in different rotation matrix and inverse funct
 
 ### Calculation of the End-Effector Pose
 
-Based on the previous section, the method to calculate the end-effector pose is clear. The link `i` frame is easily represented by the link `i-1` frame given the robot description. For instance, using the example shown in the previous XML snippet, the MATLAB code for the transformation matrix is
+The method to calculate the end-effector pose is straightforward, based on the previous section. The link `i` frame is easily represented by the link `i-1` frame given the robot description. For instance, using the example shown in the previous XML snippet, the MATLAB code for the transformation matrix is
 ```MATLAB
 syms q3 real
 
 R2 = @(q) [cos(q) 0 sin(q); 0 1 0; -sin(q) 0 cos(q)];
 
-T23 = [R2(q3) [0 0 146e-3].'; 0 0 0 1]
+T23 = [R2(q3)*angle2dcm(0,0,.3, 'ZYX') [0 0 146e-3].'; 0 0 0 1]
 ```
 
 Once all the intermediate transformation matrices are calculated and multiplied together, the extracted translation and rotation parameters relates the end-effector frame to the base frame - the FK problem is solved. 
