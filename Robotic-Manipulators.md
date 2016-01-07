@@ -142,7 +142,13 @@ TODO Check if Twist Jacobian can decrease the angles correlation.
 
 ## Inverse Kinematics
 
-Most of the situation, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a more formal statement, *Inverse Kinematics solves the problem of selecting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
+Most of the situation, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a formal statement, *Inverse Kinematics solves the problem of adjusting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
+
+Suppose `S(Q) = [x,y,z,rx,ry,rz]` is a function of composed by the spatial coordinates `x`, y`, `z`, `rx`, `ry` and `rz`. Each of which is a function of all the joint angles `Q = [q1, q2, ... qN]`. If S0 is a desired pose in the spatial coordinates, an error function E(Q) is defined as
+
+`E(Q) = S(Q) - S0`
+
+with a zero at `Q0`, such that `S(Q0) = S0`.
 
 The IK problem can be formulated as finding the joint is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's **Optimization** package or MATLAB's **fsolve** function can be used in this stage.
         
