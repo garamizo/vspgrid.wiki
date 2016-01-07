@@ -144,11 +144,20 @@ TODO Check if Twist Jacobian can decrease the angles correlation.
 
 Most of the situation, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a formal statement, *Inverse Kinematics solves the problem of adjusting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
 
-Suppose `S(Q) = [x,y,z,rx,ry,rz]` is a function of composed by the spatial coordinates `x`, y`, `z`, `rx`, `ry` and `rz`. Each of which is a function of all the joint angles `Q = [q1, q2, ... qN]`. If S0 is a desired pose in the spatial coordinates, an error function E(Q) is defined as
+Suppose `S(Q) = [x,y,z,rx,ry,rz]` is a function of composed by the spatial coordinates `x`, y`, `z`, `rx`, `ry` and `rz`. Each of which is a function of all the joint angles `Q = [q1, q2, ... qN]`. If S0 is a desired pose in the spatial coordinates, an error function `E(Q)` is defined as
 
 `E(Q) = S(Q) - S0`
 
-with a zero at `Q0`, such that `S(Q0) = S0`.
+with a zero at `Q0`, such that `S(Q0) = S0`. That is the solution for the IK problem.
+
+This is the direct approach to solve the IK problem, but some problems might arise, namely, what is the value of the angle joints for the intermediate time points. That is a topic for the trajectory generation discussed in the last section. 
+
+Another problem that might arise is that if a vision system is generating the goal positions, like in the case of the VSPG project, the initial target pose is usually inaccurate and it improves as the camera approaches the visual target. So another IK solution is using the **Resolved-Rate Motion Control**, which uses the inverted Jacobian to find the joint angle rates, rather than the final values. The reader is encouraged to read further in **Robotics,
+Vision and Control by Peter Corke**.
+
+### Trajectory Generation
+
+For the VSPG project, the vision system estimate the pose of the female connector from afar.
 
 The IK problem can be formulated as finding the joint is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's **Optimization** package or MATLAB's **fsolve** function can be used in this stage.
         
