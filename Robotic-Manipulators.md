@@ -150,27 +150,10 @@ Suppose `S(Q) = [x,y,z,rx,ry,rz]` is a function of composed by the spatial coord
 
 with a zero at `Q0`, such that `S(Q0) = S0`. That is the solution for the IK problem.
 
-This is the direct approach to solve the IK problem, but some problems might arise, namely, what is the value of the angle joints for the intermediate time points. That is a topic for the trajectory generation discussed in the last section. 
+This is the direct approach to solve the IK problem, but it only solves the end points. Common methods to calculate the intermediate methods are:
+  - Set a velocity limit on the hardware (like in Dynamixel servos) and don't deal with interpolating joint values;
+  - Linearly interpolate the current and end joint values;
+  - Interpolate the **space coordinates** between current and goal coordinate. Solve one IK problem for each intermediate point. The Visual Servoing section, will deal with constraining this trajectory generation for improve tracking stability.
 
 Another problem that might arise is that if a vision system is generating the goal positions, like in the case of the VSPG project, the initial target pose is usually inaccurate and it improves as the camera approaches the visual target. So another IK solution is using the **Resolved-Rate Motion Control**, which uses the inverted Jacobian to find the joint angle rates, rather than the final values. The reader is encouraged to read further in **Robotics,
 Vision and Control by Peter Corke**.
-
-### Trajectory Generation
-
-For the VSPG project, the vision system estimate the pose of the female connector from afar.
-
-The IK problem can be formulated as finding the joint is solved by numerically computing the joint angles for a desired end-effector coordinates. Numerical solvers like Python Scipy's **Optimization** package or MATLAB's **fsolve** function can be used in this stage.
-        
-If the robot has a mobility less than 6, only a subset of the equations can be solved. The selection of equations depends on the particularities of the robot construction.
-        
-Another interesting derivation of the Forward Kinematics Equations is the Jacobian matrix, that relates the rate of change of the end-effector coordinates and the joint angles. If $f_i$ is the $i_{th}$ end-effector coordinate and $q_j$ is the $j{th}$ joint angle, the Jacobian is calculated as
-      
-
-## Kinematics Description Implemented
-
-### Trossen WidowX
-
-### Lynxmotion AL5D Modified
-This is a nice robot, do you wanna see it?
-
-[Link](#inverse-kinematics)
