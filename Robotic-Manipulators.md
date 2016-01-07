@@ -41,13 +41,13 @@ A **link** is a rigid body element that describes the *visual*, *colisional* and
 <link name="link2"/>
 ```
 
-The **joint** connects one link to another. It has the attributes *origin*, *parent/child link*, *axis* and *limits*. The origin contains the translation and rotation of the joint location in respect to the parent link, expressed in cartesian and (Z-Y-X) Euler notations, respectively. The axis is the vector on which the joint rotates, and this rotation is limited by angle bounds, velocity and torque effort according to the limits properties. The following XML segment exemplifies one joint definition: 
+The **joint** connects one link to another. It has the attributes *origin*, *parent/child link*, *axis* and *limits*. The origin contains the translation (`xyz`) and rotation (`rpy` - roll pitch yaw) of the joint location in respect to the parent link, expressed in cartesian and (Z-Y-X) Euler notations, respectively. The axis is the vector on which the joint rotates, and this rotation is limited by angle bounds, velocity and torque effort according to the limits properties. The following XML segment exemplifies one joint definition: 
 
 ```XML
 <joint name="q3" type="revolute">
   <parent link="link2"/>
   <child link="link3"/>
-  <origin xyz="0 0 146e-3" rpy="0 0 0"/>
+  <origin xyz="0 0 146e-3" rpy="1 0 0"/>
   <axis xyz="0 1 0"/>
   <limit lower="-1.57" upper="1.57" effort="10" velocity="10"/>
 </joint>
