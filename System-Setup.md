@@ -41,9 +41,10 @@ catkin_make
 
 ### Intrisic Calibration
 ```bash
+roscd vspgrid/calib
 rosrun camera_calibration cameracalibrator.py --size 11x7 --square 0.02 image:=/usb_cam/image_raw camera:=/usb_cam
-mv ost.txt ost.ini
-rosrun camera_calibration_parsers convert ost.ini cal.yml
+# copy the calibration data on screen to cam120.ini
+rosrun camera_calibration_parsers convert cam120.ini cam120.yml
 ```
 
 ### Extrinsic Calibration
