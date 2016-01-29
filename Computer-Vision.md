@@ -1,10 +1,11 @@
-## Optics
-
 ## Image Acquisition
 
-### Camera Models
+Frames per Second | -
+Exposure | 
+Image Resolution |
 
-### Image Representation
+
+### Camera Models
 
 ## Camera Calibration
 
