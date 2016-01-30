@@ -19,28 +19,101 @@ Parameter | Description
 Frames per Second (fps) | The rate at which the images are captured limits the relative speed between the eye and the target, similar to the relation between sampling frequency and Nyquist frequency. For a static target, it limits the hand speed, or, how fast the power connection can be made. This project uses 30 fps.
 Exposure Time | Time the camera sensor is subjected to external light. For uncontrolled environments and for tracking algorithms that don't use hue, it can be set to automatic.
 Image Resolution | Number of pixels in an image. A increase in resolution improves the visual detailing but comes with a cost of acquisition time and processing time. A resolution of 640x480 us currently used.
-Camera model | Mathematical description of the image mapping. The most common model is the central-projection model, in which the rays converge into the origin of the camera and intersect a projection plane.
-Lens Field of View | 
+Camera model | Mathematical description of the image mapping. The most common model is the central-projection model, in which the rays converge on the camera's coordinate origin, intersecting a projection plane.
+Angle of view (AOV) | Angular extension of a camera's capture. It's usually given as vertical, horizontal and diagonal angle of coverage.
+
 
 ## Camera Calibration
 
 As discussed in Corke, Chapter 11.
 > Camera calibration is the process of determining the camera’s intrinsic parameters and the extrinsic parameters with respect to the world coordinate system. Calibration techniques rely on sets of world points whose relative coordinates are known and whose corresponding image-plane coordinates are also known.
 
+The calibration procedure results, numerically, in four variables: the projection, rectification, distortion and camera matrices. It is shown bellow:
 
-Camera modules are accompanied by a curved mirror or lens to collect more light into the camera sensor. Additionally, its curvature can expand the field of view. As a trade-off, 
+![](img/camparams.png)
 
-The combination of camera sensor, lenses focal point and mount adjustment will create a special
+For 
+Parameter | Description
+--- | ---
+P | pixel position in the 3-d world
+p | mapped pixel in the image plane
+f | lens focal point
+p_w | vertical scaling
+p_h | horizontal scaling
+u_0 | pixel-space horizontal origin
+v_0 | pixel-space vertical origin
+K | camera matrix
+P_0 | rectification matrix
+T_c | projection matrix 
 
-### Intrinsic Parameters
+Also, the distortion is a pixel displacement due to lenses' imperfections. It can be modeled as a high order polynomial whole vertical and horizontal displacement depends on the distance from the image center. Like in
 
-The perspective transformation
+![](img/distortion.png)
 
-### Extrinsic Parameters
+In ROS, the [`camera_calibration`](http://wiki.ros.org/camera_calibration) package can calculate these parameters with the assistance of a moving checkerboard with known dimensions. It creates a `.ini` file with the following contents:
+```
+D =  [-0.33758562758914146, 0.11161239414304096, -0.00021819272592442094, -3.029195446330518e-05]
+K =  [430.21554970319971, 0.0, 306.6913434743704, 0.0, 430.53169252696676, 227.22480030078816, 0.0, 0.0, 1.0]
+R =  [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+P =  [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+# oST version 5.0 parameters
+
+
+[image]
+
+width
+640
+
+height
+480
+
+[narrow_stereo/left]
+
+camera matrix
+430.215550 0.000000 306.691343
+0.000000 430.531693 227.224800
+0.000000 0.000000 1.000000
+
+distortion
+-0.337586 0.111612 -0.000218 -0.000030 0.0000
+
+rectification
+1.000000 0.000000 0.000000
+0.000000 1.000000 0.000000
+0.000000 0.000000 1.000000
+
+projection
+1.000000 0.000000 0.000000 0.000000
+0.000000 1.000000 0.000000 0.000000
+0.000000 0.000000 1.000000 0.000000
+```
+
+In order for the ROS camera driver to use the calibration file, it needs to be converted into the `yml` format with the [`camera_calibration_parsers`](http://wiki.ros.org/camera_calibration_parsers) package. The command line usage is simply
+
+`$ rosrun  camera_calibration_parsers convert  ost.ini cal.yml`
 
 ## Tracking Algorithms
 
+### Visual Servoing Platform
+
+Visual Servoing Platform (ViSP) is package that wraps the ViSP library maintained by Lagadic. It currently offers marker, geometry-based and model-based tracking algorithms. Also, being a complete suite of Visual Servoing, it also contains camera calibration and control law capabilities.
+
+The model based tracking requires a CAD description of the target as a VRML file. Two tracking initialization modes are available: user assisted and automatic. The first requires the user to initially identify keypoints to start the tracking. The automatic, on the other hand, requires an additional marker to recognize the initial pose.
+
+Also, this library offers a module for *hand to eye calibration*, also know as extrinsic calibration. Once a rigid camera mount is designed, the fine estimation of the camera position in respect to the robot end-effector might improve the tracking performance.
+
+An advantage of the ViSP is that it is available for several platforms, such as Ubuntu, Fedora, Raspberry Pi, Windows 7/8.1/10 and OSX.
+
 ### Augmented Reality Alvar
+
+Alvar is another ROS wrap for an open source tracking algorithm. It is based on tags normally used for augmented reality applications. It currently offers the following main functionalities:
+  - Generating AR tags of varying size, resolution and patterns;
+  - Identify an track the pose of individual or bundle of tags, optionally using stereo vision for enhanced performance;
+
+Tag bundles improves the robustness of the tracking against tag occlusion or lost of sight. Also, when multiple markers are in view, the Alvar algorithm can decrease the noise level on the main tag pose estimation. That was the reason for the adoption of this algorithm: a stable, automatic tracking and simple to use.
+
+Alvar package has a node for bundle generation, in which the user can input the desired location of the tags for an image generation and description file generation. The image can be printed in a regular printer and glued in a flat surface, while the description file is used by the algorithm. This node can be launched as
+  
 
 ## Control Schemes
 
