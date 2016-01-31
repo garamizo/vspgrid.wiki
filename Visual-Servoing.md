@@ -92,6 +92,16 @@ In order for the ROS camera driver to use the calibration file, it needs to be c
 
 `$ rosrun  camera_calibration_parsers convert  ost.ini cal.yml`
 
+## Visual Servoing
+
+The objective of visual servoing is to assist a mobile or manipulator robot motion using visual feedback. A particular algorithm will differ in the aspects: camera placement in respect to robot, image features based on and control law.
+
+The common camera placements are the Eye-in-Hand and the Hand to Eye. In the first, the camera (eye) is attached to a robot link and has a first person view of the moving process. This method favors precision, since the tracking resolution increases as the robot approaches the target. On the other hand, it requires that a camera be attached to the robot. In the Hand to Eye approach, a camera or several cameras are fixed in a third person view.
+
+The type of image feature extracted from the image capture defines if the algorithm is image-based (IBVS) or pose-based (PBVS). In the first, geometric features like points or lines are searched in the image and is compared to a nominal pattern, while the pose-based calculates the target pose in respect to the camera. The second approach is was chose in this project because it allows separating the computer vision algorithm from the visual servoing side.
+
+Finally, the control law, that is, the equation that relates the reference error and the joint commands is tuned similarly as in a regular dynamic systems controls. For the pose-based method, the inverse of the analytical Jacobian matrix multiplied by a regularization factor is enough for a control law. The vector multiplying the matrix is the Cartesian coordinate errors and the output is the joints' rates. A classical control law, like Proportional Integral Derivative (PID) control can be applied for each of the joints.
+
 ## Tracking Algorithms
 
 ### Visual Servoing Platform
@@ -115,8 +125,3 @@ Tag bundles improves the robustness of the tracking against tag occlusion or los
 Alvar package has a node for bundle generation, in which the user can input the desired location of the tags for an image generation and description file generation. The image can be printed in a regular printer and glued in a flat surface, while the description file is used by the algorithm. This node can be launched as
   
 
-## Control Schemes
-
-## Camera Placement
-
-## 
