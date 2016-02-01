@@ -33,6 +33,7 @@ The calibration procedure results, numerically, in four variables: the projectio
 ![](img/camparams.png)
 
 For 
+
 Parameter | Description
 --- | ---
 P | pixel position in the 3-d world
