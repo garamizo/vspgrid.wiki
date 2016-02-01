@@ -47,17 +47,43 @@ catkin_make
 
 ## Vision Configuration
 
-### Intrisic Calibration
+### Intrinsic Calibration
+
+In case of a new camera sensor of lenses, the vision system should be calibrated. This section summarizes the [monocular camera calibration tutorial](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration).
+
 ```bash
 roscd vspgrid/calib
-rosrun camera_calibration cameracalibrator.py --size 11x7 --square 0.02 image:=/usb_cam/image_raw camera:=/usb_cam
+roslaunch vspgrid open_cam.launch && rosrun camera_calibration cameracalibrator.py --size 11x9 --square 0.02 image:=/usb_cam/image_raw camera:=/usb_cam
+```
+
+A user interface will pop up with the camera view and colored dots overlaying the checkerboard intersections. If the dots are not showing, the calibrator can't recognize the board. Make sure the board is fully visible and not at extreme angles.
+
+Move the board at all view locations, tilting, approaching and distancing until all the `X`, `Y`, `Size` and `Skew` bar are high. Once the `Calibrate` button is enabled, press it and the calibration calculations will start. The screen will go dark and the program will halt from 5 to 10 minutes.
+
+Copy the calibration program output to a `.ini` file and convert it to a `.yml` as
+
+```bash
 # copy the calibration data on screen to cam120.ini
 rosrun camera_calibration_parsers convert cam120.ini cam120.yml
 ```
 
 ### Extrinsic Calibration
 
+TODO Design a rigid camera mount, otherwise, this step is irrelevant.
+
+Once the `link5` to `camera` rigid transform is found, update the [WidowX URDF file](urdf/widowx2.urdf).
+
+```xml
+  <joint name="to_cam" type="fixed">
+    <parent link="link5"/>
+    <child link="cam"/>
+    <origin xyz="-8e-2 0 2.5e-2" rpy="0.7854 0 -1.5708"/>
+  </joint>
+```
+
 ## Manipulator Configuration
+
+The manipulator configuration involves its kinematics description in a URDF file
 
 ### Kinematics Description
 
