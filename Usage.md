@@ -1,14 +1,51 @@
-TODO 
+# Usage
 
-## Minimal Setup
+## Quickstart
+
+  - Connect the camera and Arbotix controller to the computer;
+  - Power the Arbotix controller to the energy supply provided;
+  - Place the female connector in the reach of the manipulator;
+  - Launch `roslaunch vspgrid connect.launch`.
+
+The manipulator will scan the vicinity for the female connector and proceed to perform the connection once its found.
 
 ## Test Vision System
 
+The vision system can be tested independently from the manipulator launching
+
+```bash
+roslaunch vspgrid init_vision.launch
+```
+
+Rviz will display the rectified camera view, overlayed with the female connector origin and AR tag marker locations. Move the camera around the scene and check if the connector origin and tags behave correctly.
+
 ## Test Manipulator
 
-TODO List initial installation like ROS, packages, tools etc
+Initialize the manipulator controller with a launch file
+
+```bash
+roslaunch vspgrid init_manip.launch
+```
+
+The robot can be controlled on a python terminal as
+
+```bash
+roscd vspgrid src # go to the source file location
+python
+from widowx import *
+r = VisualRobot(sim=False)
+r.move([0.3, 0, 0.2, 0, 0])
+r.scan('fconn')
+r.visual_move('fconn')
+```
+
+To visualize the kinematics solution and not use the robot itself (to avoid robot collision), the argument to `VisualRobot` should be `True`.
+
+Additionally, the functions `VisualRobot.scan(target)` and `VisualRobot.visual_move(target)` can also be used. In that case, a `tf` object named `target` should exist. It can be created using a `static_transform_publisher` node (for simulation) or launching the vision system.
 
 # Installation
+
+This section describes the initial installation of the package. It should be executed only once on a new computer.
 
 ```bash
 # kinematics
@@ -44,6 +81,8 @@ catkin_make
 ```
 
 # Configuration
+
+This section describes how to update the configuration files. It should be performed when a hardware component is modified, such as the camera, camera mount, female connector or its markers, manipulator or its connector.
 
 ## Vision Configuration
 
