@@ -71,7 +71,7 @@ rosrun camera_calibration_parsers convert cam120.ini cam120.yml
 
 TODO Design a rigid camera mount, otherwise, this step is irrelevant.
 
-Once the `link5` to `camera` rigid transform is found, update the [WidowX URDF file](urdf/widowx2.urdf).
+Once the `link5` to `cam` rigid transform is found, update the urdf/widowx2.urdf.
 
 ```xml
   <joint name="to_cam" type="fixed">
@@ -83,13 +83,30 @@ Once the `link5` to `camera` rigid transform is found, update the [WidowX URDF f
 
 ## Manipulator Configuration
 
-The manipulator configuration involves its kinematics description in a URDF file
+The manipulator configuration involves its kinematics description in a URDF file and the YAML hardware interface description.
 
 ### Kinematics Description
 
+The urdf/widowx2.urdf contains the relationship between the robot links as a function of the joint angles. If the robot is replaced or modified, the urdf file should be updated, but three links should always exist: **base**, **cam** and **mconn**.
+
+This [tutorial](http://wiki.ros.org/urdf/Tutorials/Create%20your%20own%20urdf%20file) demonstrates how to define a URDF file.
+
 ### Hardware Interface
+
+The file config/dynnet.yaml defines communication protocol to the dynamixel network and the low-level characteristics of the servo-motors, such as neutral position, bound angles and maximum speeds.
+
+The [Arbotix ROS package](http://wiki.ros.org/arbotix_python) section *Configuration* defines the configuration specifications.
 
 ## Environment Configuration
 
-### Female Connector's Tag Description
+### Female Connector Pose
 
+The identification of the female connector is defined by the bundle file description, that relates the tags in respect to each other, and the female connector description, that relates the female connector itself to the main tag.
+
+The bundle description can be written from scratch by manually measuring the tags' distances or, preferably, automatically generated on the tag bundle creation process. 
+
+```bash
+roslaunch ar_track_alvar pr2_train.launch
+```
+
+The main tag to female connector transform is defined in another URDF file, urdf/sink.urdf. The main tag is the first defined in the bundle description file.
