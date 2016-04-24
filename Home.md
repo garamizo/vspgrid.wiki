@@ -8,24 +8,17 @@ This package uses the [AR Alvar](http://virtual.vtt.fi/virtual/proj2/multimedia/
 
 ### Environment Description
 
-The environment is composed of the manipulator driving a male connector and a machine to be powered. 
+The environment is composed of the manipulator driving a male power connector and a load machine containing the female power connector. A camera is attached to the last link of the manipulator, in a eye-to-hand visual servoing fashion. The load machine is accompanied by visual markers for the visual detection.
 
-The manipulator is attached on top of a rover, so it is fair to assume the female connector can be approached until it is inside the robot workspace. This assumption is valid as long as the vision system can identify it from the extreme pose (distance and angulation). Additionally, even close-by, the powered machine might be at an angle in respect to the ground, so the manipulator should be able to connect at a certain angle and distance deviation from the optimal case.
+The manipulator is attached on top of a wheeled vehicle that get in the reach of the load machine. The visual tracking algorithm is best for nearby applications, so there's an assumption the robot is fed with approximate location of the load machine.
 
-This project employs custom-made power connectors, allowing high current and easy connection. It 
+## TODO List
 
-### Method
+- [ ] Extrinsic calibration
+- [ ] Verify the IK solver error
+- [ ] Impedance control
 
-TODO Describe tracking algorithm, manipulator, control law
+# Possible Hardware Improvements
 
-## Results
-
-TODO Present statistics of demos, workspace
-
-## Improvements
-
-- [x] Replace AL5D manipulator for another with higher payload (date)
-- [x] Decrease female connector weight (date)
-- [x] Replace camera with lower distortion (date)
-- [ ] Perform extrinsic calibration
-
+- [ ] More rigid camera attachment
+- [ ] Use stereo vision for better visual tracking (eg. Leap Motion)
