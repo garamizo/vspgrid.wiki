@@ -120,6 +120,8 @@ Once the `link5` to `cam` rigid transform is found, update the urdf/widowx2.urdf
   </joint>
 ```
 
+TODO Adaptive extrinsic calibration. Suppose the target is static and minimize the target displacement, solving for end-effector to camera transformation. Use sequential least square.
+
 ## Manipulator Configuration
 
 The manipulator configuration involves its kinematics description in a URDF file and the YAML hardware interface description.
