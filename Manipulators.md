@@ -138,11 +138,9 @@ Next calculate the linear velocity using the angular velocity to account for the
 
 ![alt Linear velocity](http://www2.inf.fh-brs.de/~jthoma2s/FE2Report/img67.png)
 
-TODO Check if Twist Jacobian can decrease the angles correlation.
-
 ## Inverse Kinematics
 
-Most of the situation, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a formal statement, *Inverse Kinematics solves the problem of adjusting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
+In most cases, the robot has a movement goal specified in spacial coordinates but only the joints coordinates can be manipulated. In a formal statement, *Inverse Kinematics solves the problem of adjusting the manipulator joint angles in order to drive the end-effector to a desired spacial coordinate*. And in mathematical terms, *Inverse Kinematics solves the nonlinear set of equations described by the Forward Kinematics*.
 
 Suppose `S(Q) = [x,y,z,rx,ry,rz]` is a function of composed by the spatial coordinates `x`, y`, `z`, `rx`, `ry` and `rz`. Each of which is a function of all the joint angles `Q = [q1, q2, ... qN]`. If S0 is a desired pose in the spatial coordinates, an error function `E(Q)` is defined as
 
@@ -157,5 +155,3 @@ This is the direct approach to solve the IK problem, but it only solves the end 
 
 Another problem that might arise is that if a vision system is generating the goal positions, like in the case of the VSPG project, the initial target pose is usually inaccurate and it improves as the camera approaches the visual target. So another IK solution is using the **Resolved-Rate Motion Control**, which uses the inverted Jacobian to find the joint angle rates, rather than the final values. The reader is encouraged to read further in **Robotics,
 Vision and Control by Peter Corke**.
-
-TODO Implement the Resolved-Rate Motion Control
